@@ -4,110 +4,119 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Working with Mary Klein</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      font-family: 'Inter', -apple-system, system-ui, sans-serif;
-      background: #FAFAF8;
-      color: #1A1A1A;
-      line-height: 1.6;
-      letter-spacing: 0;
+      font-family: 'Space Grotesk', sans-serif;
+      background: #000;
+      color: #fff;
       -webkit-font-smoothing: antialiased;
     }
 
     .page {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 0 24px;
+      max-width: none;
+      margin: 0;
+      padding: 0;
     }
 
+    /* ── Hero ── */
     .hero {
-      padding: 80px 0 64px;
-      position: relative;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .hero__gradient {
-      position: absolute;
-      top: -48px;
-      left: -200px;
-      right: -200px;
-      height: 300px;
-      background: linear-gradient(135deg, #D4760A 0%, #E8943D 30%, #F2B872 60%, transparent 100%);
-      opacity: 0.07;
-      pointer-events: none;
-      border-radius: 0 0 50% 50%;
-    }
-
-    .hero__content { position: relative; }
-
-    .hero__role {
-      font-size: 13px;
-      font-weight: 500;
-      color: #8C8C8C;
-      letter-spacing: 0.02em;
-      margin-bottom: 24px;
+      height: 900px;
       display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .hero__role::before {
-      content: attr(data-initial);
-      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #D4760A, #E8943D);
-      font-family: 'Fraunces', serif;
-      font-size: 20px;
-      font-weight: 600;
-      color: white;
+      gap: 32px;
+      background: #000;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
     }
 
+    .hero__gradient { display: none; }
+
+    .hero__content {
+      position: static;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      text-align: center;
+    }
+
+    .hero__role {
+      font-size: 12px;
+      font-weight: 400;
+      color: #808080;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 0;
+      display: block;
+    }
+
+    .hero__role::before { display: none; }
+
     .hero__name {
-      font-family: 'Fraunces', serif;
-      font-size: 42px;
-      font-weight: 600;
-      line-height: 1.15;
-      margin-bottom: 16px;
-      letter-spacing: -0.01em;
-      text-transform: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 72px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 10.8px;
+      text-transform: uppercase;
+      line-height: 80px;
+      text-align: center;
+      margin-bottom: 0;
     }
 
     .hero__intro {
-      font-size: 17px;
-      color: #5C5C5C;
-      line-height: 1.7;
-      max-width: 580px;
+      font-size: 14px;
+      font-weight: 300;
+      color: #808080;
+      line-height: 24px;
+      letter-spacing: 0.7px;
+      max-width: 600px;
+      text-align: center;
     }
 
-    .hero__scroll { display: none; }
+    .hero__scroll {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      color: #808080;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
 
+    /* ── Sections ── */
     .section {
-      padding: 0;
-      margin-bottom: 56px;
-      border-top: none;
+      border-top: 1px solid #666970;
+      padding: 111px 120px;
+      margin-bottom: 0;
     }
 
     .section__title {
-      font-family: 'Fraunces', serif;
-      font-size: 22px;
-      font-weight: 600;
-      margin-bottom: 20px;
-      text-transform: none;
-      color: #1A1A1A;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: #808080;
+      letter-spacing: 1.65px;
+      text-transform: uppercase;
+      margin-bottom: 56px;
     }
 
+    /* ── Traits ── */
     .traits {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 25px;
+    }
+
+    @media (max-width: 900px) {
+      .traits { grid-template-columns: 1fr 1fr; }
     }
 
     @media (max-width: 560px) {
@@ -115,61 +124,88 @@
     }
 
     .trait {
-      padding: 16px 18px;
-      border-radius: 12px;
-      border: 1px solid #EBEBEB;
-      background: #FFFFFF;
-      transition: box-shadow 0.2s;
+      border: 1px solid #666970;
+      border-radius: 2px;
+      padding: 32px 24px;
+      background: transparent;
+      transition: none;
     }
 
-    .trait:hover {
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
-    }
+    .trait:hover { box-shadow: none; }
 
-    .trait__icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 7px;
-      background: #FFF3E0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
-    }
-
-    .trait__icon svg {
-      width: 14px;
-      height: 14px;
-      stroke: #D4760A;
-      fill: none;
-      stroke-width: 2;
-    }
+    .trait__icon { display: none; }
 
     .trait__label {
-      font-size: 14px;
-      font-weight: 600;
-      color: #1A1A1A;
-      margin-bottom: 4px;
-      text-transform: none;
-    }
-
-    .trait__desc {
-      font-size: 13px;
-      color: #8C8C8C;
-      line-height: 1.5;
-    }
-
-    .comm-content p {
-      font-size: 15px;
-      color: #5C5C5C;
-      line-height: 1.75;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
       margin-bottom: 12px;
     }
 
+    .trait__desc {
+      font-size: 12px;
+      font-weight: 300;
+      color: #808080;
+      line-height: 20px;
+      letter-spacing: 0.36px;
+    }
+
+    /* ── Communication ── */
+    .comm-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .comm-content p {
+      font-size: 14px;
+      font-weight: 300;
+      color: #b3b3b3;
+      line-height: 26px;
+      letter-spacing: 0.42px;
+      margin-bottom: 0;
+    }
+
+    /* ── Pull quotes ── */
+    .pull-quote {
+      border-top: 1px solid #666970;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      border-radius: 0;
+      background: transparent;
+      padding: 80px 120px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pull-quote__text {
+      font-size: 28px;
+      font-weight: 300;
+      color: #fff;
+      line-height: 40px;
+      letter-spacing: 1.4px;
+      font-style: normal;
+    }
+
+    .pull-quote__source {
+      font-size: 11px;
+      font-weight: 400;
+      color: #808080;
+      letter-spacing: 1.1px;
+      margin-top: 0;
+      text-transform: none;
+    }
+
+    /* ── How to work with me ── */
     .flags {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 24px;
+      gap: 56px;
     }
 
     @media (max-width: 560px) {
@@ -177,304 +213,279 @@
     }
 
     .flag-group__title {
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 12px;
+      letter-spacing: 1.65px;
+      margin-bottom: 20px;
       padding-bottom: 0;
       border-bottom: none;
     }
 
-    .flag-group__title--green { color: #2E7D32; }
-    .flag-group__title--red { color: #C62828; }
+    .flag-group__title--green { color: #66fac9; }
+    .flag-group__title--red { color: #cc4a0d; }
 
-    .flag-group ul { list-style: none; }
+    .flag-group ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
 
     .flag-group li {
-      font-size: 14px;
-      color: #5C5C5C;
-      padding: 6px 0;
-      line-height: 1.5;
+      font-size: 13px;
+      font-weight: 300;
+      color: #bfbfbf;
+      line-height: 22px;
+      letter-spacing: 0.39px;
+      padding: 0;
       border-bottom: none;
     }
 
-    .flag-group li::before {
-      content: '';
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      margin-right: 10px;
-      vertical-align: middle;
-    }
+    .flag-group li::before { display: none; }
 
-    .flag-group--green li::before { background: #4CAF50; }
-    .flag-group--red li::before { background: #E53935; }
-
+    /* ── Emoji chart ── */
     .emoji-chart {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 20px;
     }
 
     .emoji-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
     }
 
     .emoji-row__emoji {
       font-size: 20px;
-      width: 32px;
+      width: 28px;
       text-align: center;
       flex-shrink: 0;
     }
 
     .emoji-row__bar-bg {
       flex: 1;
-      height: 24px;
-      background: #F0F0EE;
-      border-radius: 6px;
+      max-width: 400px;
+      height: 4px;
+      background: #262626;
+      border-radius: 2px;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .emoji-row__bar {
       height: 100%;
-      border-radius: 6px;
-      background: linear-gradient(90deg, #D4760A, #F2B872);
+      border-radius: 2px;
+      background: #fff;
     }
 
     .emoji-row__label {
-      font-size: 12px;
-      color: #8C8C8C;
-      width: 160px;
-      flex-shrink: 0;
-      text-align: right;
+      font-size: 11px;
+      font-weight: 300;
+      color: #808080;
+      letter-spacing: 0.33px;
+      flex: 1;
+      text-align: left;
+      width: auto;
     }
 
-    @media (max-width: 560px) {
-      .emoji-row__label { width: 80px; font-size: 11px; }
-    }
-
+    /* ── Energy ── */
     .energy-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 560px) {
-      .energy-grid { grid-template-columns: 1fr; }
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
     }
 
     .energy-item {
-      padding: 14px 16px;
-      border-radius: 10px;
-      background: #FFFFFF;
-      border: 1px solid #EBEBEB;
+      padding: 0;
+      background: transparent;
+      border: none;
+      border-radius: 0;
     }
 
     .energy-item__header {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       margin-bottom: 8px;
     }
 
     .energy-item__label {
-      font-size: 13px;
-      font-weight: 600;
-      color: #1A1A1A;
-      text-transform: none;
+      font-size: 11px;
+      font-weight: 400;
+      color: #bfbfbf;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
     }
 
     .energy-item__pct {
-      font-size: 12px;
-      font-weight: 600;
-      color: #D4760A;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.55px;
     }
 
     .energy-item__bar-bg {
-      height: 6px;
-      background: #F0F0EE;
-      border-radius: 3px;
+      height: 4px;
+      background: #262626;
+      border-radius: 2px;
       overflow: hidden;
     }
 
     .energy-item__bar {
       height: 100%;
-      border-radius: 3px;
-      background: #D4760A;
+      border-radius: 2px;
+      background: #fff;
     }
 
+    /* ── Week grid ── */
     .week-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .week-day {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
+      align-items: center;
     }
 
     .week-day__label {
-      font-size: 11px;
-      font-weight: 600;
-      color: #8C8C8C;
+      font-size: 10px;
+      font-weight: 700;
+      color: #808080;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
       text-align: center;
-      margin-bottom: 8px;
+      margin-bottom: 0;
     }
 
     .week-day__blocks {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 8px;
+      width: 100%;
     }
 
     .week-block {
-      height: 28px;
-      border-radius: 6px;
+      height: 48px;
+      border-radius: 2px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      text-transform: none;
+      font-weight: 400;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
     }
 
-    .week-block--deep { background: #D4760A; opacity: 0.85; color: white; }
-    .week-block--collab { background: #FFF3E0; border: 1px solid #EBEBEB; color: #D4760A; }
-    .week-block--async { background: #F0F0EE; color: #4A4A4A; }
-    .week-block--free { background: transparent; border: 1px dashed #EBEBEB; color: #8C8C8C; opacity: 0.5; }
+    .week-block--deep { background: rgba(255,255,255,0.15); color: #fff; opacity: 1; }
+    .week-block--collab { background: rgba(102,250,201,0.15); color: #808080; border: none; }
+    .week-block--async { background: #4d4d4d; color: #808080; }
+    .week-block--free { background: transparent; border: 1px dashed #4d4d4d; color: #808080; opacity: 1; }
 
-    .week-legend {
-      display: flex;
-      gap: 16px;
-      margin-top: 16px;
-      flex-wrap: wrap;
-    }
+    .week-legend { display: none; }
 
-    .week-legend__item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      color: #8C8C8C;
-    }
-
-    .week-legend__swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-    }
-
-    .week-legend__swatch--deep { background: #D4760A; opacity: 0.85; }
-    .week-legend__swatch--collab { background: #FFF3E0; border: 1px solid #EBEBEB; }
-    .week-legend__swatch--async { background: #F0F0EE; }
-
-    .pull-quote {
-      padding: 20px 24px;
-      margin: 40px 0;
-      border-radius: 12px;
-      border: 1px solid #EBEBEB;
-      border-left: 3px solid #D4760A;
-      background: #FFFFFF;
-    }
-
-    .pull-quote__text {
-      font-size: 15px;
-      color: #5C5C5C;
-      font-style: italic;
-      line-height: 1.7;
-    }
-
-    .pull-quote__source {
-      font-size: 12px;
-      color: #8C8C8C;
-      margin-top: 10px;
-      font-style: normal;
-      text-transform: none;
-    }
-
+    /* ── Projects ── */
     .project-list { list-style: none; }
 
     .project-item {
-      padding: 12px 0;
-      border-bottom: 1px solid #F5F5F3;
+      border-top: 1px solid #666970;
+      border-bottom: none;
+      padding: 24px 0;
     }
 
     .project-item:last-child { border-bottom: none; }
 
     .project-item__name {
-      font-size: 15px;
-      font-weight: 600;
-      color: #1A1A1A;
-      text-transform: none;
-      margin-bottom: 2px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
     }
 
     .project-item__desc {
-      font-size: 14px;
-      color: #5C5C5C;
-      line-height: 1.6;
+      font-size: 12px;
+      font-weight: 300;
+      color: #808080;
+      line-height: 20px;
+      letter-spacing: 0.36px;
     }
 
+    /* ── Values ── */
     .values-list { list-style: none; }
 
     .values-item {
-      padding: 12px 0;
-      border-bottom: 1px solid #F5F5F3;
+      border-top: 1px solid #666970;
+      border-bottom: none;
+      padding: 24px 0;
     }
 
     .values-item:last-child { border-bottom: none; }
 
     .values-item__title {
-      font-size: 15px;
-      font-weight: 600;
-      color: #1A1A1A;
-      margin-bottom: 2px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
     }
 
     .values-item__desc {
-      font-size: 14px;
-      color: #5C5C5C;
-      line-height: 1.6;
+      font-size: 12px;
+      font-weight: 300;
+      color: #808080;
+      line-height: 20px;
+      letter-spacing: 0.36px;
     }
 
+    /* ── Vocabulary ── */
     .vocab-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 24px;
-    }
-
-    @media (max-width: 560px) {
-      .vocab-grid { grid-template-columns: 1fr; }
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 25px;
     }
 
     .vocab-item {
-      padding: 8px 0;
-      border-bottom: 1px solid #F5F5F3;
+      border: 1px solid #666970;
+      border-radius: 2px;
+      padding: 24px 20px;
+      width: 370px;
+      margin-bottom: 25px;
     }
 
     .vocab-item__term {
-      font-size: 14px;
-      font-weight: 600;
-      color: #D4760A;
-      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.65px;
+      font-family: 'Space Grotesk', sans-serif;
+      margin-bottom: 8px;
     }
 
     .vocab-item__meaning {
-      font-size: 13px;
-      color: #8C8C8C;
-      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 300;
+      color: #808080;
+      letter-spacing: 0.33px;
+      margin-top: 0;
+      line-height: 1.6;
     }
 
+    /* ── Fun facts ── */
     .fun-facts {
-      padding: 20px 24px;
-      border-radius: 12px;
-      background: #FFF3E0;
-      border: 1px solid #EBEBEB;
-      position: relative;
-      overflow: hidden;
+      background: transparent;
+      border: 1px solid #666970;
+      border-radius: 2px;
+      padding: 24px 28px;
+      position: static;
+      overflow: visible;
     }
 
     .fun-facts__gradient { display: none; }
@@ -482,19 +493,22 @@
     .fun-facts ul { list-style: none; }
 
     .fun-facts li {
-      font-size: 14px;
-      color: #5C5C5C;
-      padding: 6px 0;
-      line-height: 1.6;
+      font-size: 13px;
+      font-weight: 300;
+      color: #bfbfbf;
+      line-height: 22px;
+      letter-spacing: 0.39px;
+      padding: 8px 0;
     }
 
     .fun-facts li::before {
       content: '\2192';
       margin-right: 10px;
-      color: #D4760A;
-      font-weight: 600;
+      color: #66fac9;
+      font-weight: 400;
     }
 
+    /* ── Tags ── */
     .tags {
       display: flex;
       flex-wrap: wrap;
@@ -502,24 +516,28 @@
     }
 
     .tag {
-      font-size: 13px;
-      font-weight: 500;
-      padding: 5px 12px;
-      border-radius: 6px;
-      background: #F0F0EE;
-      color: #4A4A4A;
-      border: none;
-      text-transform: none;
+      font-size: 11px;
+      font-weight: 400;
+      color: #808080;
+      border: 1px solid #666970;
+      border-radius: 2px;
+      padding: 8px 16px;
+      background: transparent;
+      text-transform: uppercase;
+      letter-spacing: 0.55px;
     }
 
+    /* ── Footer ── */
     .footer {
-      margin-top: 80px;
-      padding: 32px 0;
-      border-top: 1px solid #EBEBEB;
-      font-size: 13px;
-      color: #8C8C8C;
+      border-top: 1px solid #666970;
+      padding: 60px 120px;
+      margin-top: 0;
       text-align: center;
-      text-transform: none;
+      font-size: 10px;
+      font-weight: 400;
+      color: #4d4d4d;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
     }
 
   </style>
@@ -576,7 +594,7 @@
 
     <!-- Communication -->
     <section class="section">
-      <h2 class="section__title">How I communicate</h2>
+      <h2 class="section__title">How I Communicate</h2>
       <div class="comm-content">
         <p>Async is my default. If I can capture it in a doc, canvas, or bulleted Slack message, I will — and I'll share it proactively rather than waiting to be asked. I strongly prefer structured write-ups over tracking things in threads. If I'm about to have a complex conversation, there's a decent chance a mini-brief already exists.</p>
         <p>In public channels, I write with structure: numbered lists, bold headers, explicit asks, and visible cc's. In DMs, I'm lowercase, brief, and warm. Both are me. I give and ask for feedback explicitly — "I'd love any additions or pushback!" is genuine, not a formality.</p>
@@ -592,7 +610,7 @@
 
     <!-- How to work with me -->
     <section class="section">
-      <h2 class="section__title">How to work with me</h2>
+      <h2 class="section__title">How to Work With Me</h2>
       <div class="flags">
         <div class="flag-group flag-group--green">
           <div class="flag-group__title flag-group__title--green">What works</div>
@@ -621,7 +639,7 @@
 
     <!-- Emoji personality -->
     <section class="section">
-      <h2 class="section__title">Emoji personality</h2>
+      <h2 class="section__title">Emoji Personality</h2>
       <div class="emoji-chart">
         <div class="emoji-row">
           <span class="emoji-row__emoji">🙂</span>
@@ -653,7 +671,7 @@
 
     <!-- Energy -->
     <section class="section">
-      <h2 class="section__title">Where my energy goes</h2>
+      <h2 class="section__title">Where My Energy Goes</h2>
       <div class="energy-grid">
         <div class="energy-item">
           <div class="energy-item__header">
@@ -688,7 +706,7 @@
 
     <!-- Weekly rhythm -->
     <section class="section">
-      <h2 class="section__title">My week</h2>
+      <h2 class="section__title">My Week</h2>
       <div class="week-grid">
         <div class="week-day">
           <div class="week-day__label">Mon</div>
@@ -746,7 +764,7 @@
 
     <!-- Projects -->
     <section class="section">
-      <h2 class="section__title">Current work</h2>
+      <h2 class="section__title">Current Work</h2>
       <ul class="project-list">
         <li class="project-item">
           <div class="project-item__name">KA Freshness Review & Best Practices Reviewer</div>
@@ -769,7 +787,7 @@
 
     <!-- Values -->
     <section class="section">
-      <h2 class="section__title">What I care about</h2>
+      <h2 class="section__title">What I Care About</h2>
       <ul class="values-list">
         <li class="values-item">
           <div class="values-item__title">Grounding AI in real standards</div>
@@ -799,6 +817,7 @@
     <!-- Vocabulary -->
     <section class="section">
       <h2 class="section__title">Vocabulary</h2>
+
       <div class="vocab-grid">
         <div class="vocab-item">
           <div class="vocab-item__term">"grounded in"</div>
@@ -829,7 +848,7 @@
 
     <!-- Fun facts -->
     <section class="section">
-      <h2 class="section__title">Fun facts</h2>
+      <h2 class="section__title">Fun Facts</h2>
       <div class="fun-facts">
         <div class="fun-facts__gradient"></div>
         <ul>
@@ -844,7 +863,7 @@
 
     <!-- Channels -->
     <section class="section">
-      <h2 class="section__title">Where to find me</h2>
+      <h2 class="section__title">Where to Find Me</h2>
       <div class="tags">
         <span class="tag">#ds-dso-knowledge-management</span>
         <span class="tag">#ds-cs-knowledge-collaboration</span>
@@ -855,7 +874,7 @@
       </div>
     </section>
 
-    <div class="footer">Built with Claude Code</div>
+    <div class="footer">Built with User Manual Kit</div>
   </div>
 
 
